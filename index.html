@@ -380,12 +380,11 @@
              'https://iwtckdalxyrepkechioj.supabase.co';
 
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml3dGNrZGFseHlyZXBrZWNoaW9qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk2NDEwODYsImV4cCI6MjEwNTIxNzA4Nn0.PgNKaNU7GTkV7bkCdy-3pTqT_Z_JKxlI4qARxN5eZAs';
-        const supabase =
-            window.supabase.createClient(
-                SUPABASE_URL,
-                SUPABASE_ANON_KEY
-            );
-
+       const supabaseClient =
+    window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
 
         // ==========================================
         // ELEMENT
@@ -414,12 +413,12 @@
         async function loadTugas() {
 
             const { data, error } =
-                await supabase
-                    .from('tugas')
-                    .select('*')
-                    .order('deadline', {
-                        ascending: true
-                    });
+    await supabaseClient
+        .from('tugas')
+        .select('*')
+        .order('deadline', {
+            ascending: true
+        });
 
 
             if (error) {
@@ -703,7 +702,7 @@
                     const {
                         error: storageError
                     } =
-                        await supabase.storage
+                      await supabaseClient.storage
                             .from('syam-tugas-PAW')
                             .upload(
                                 fileName,
@@ -725,7 +724,7 @@
                     const {
                         data: urlData
                     } =
-                        supabase.storage
+                       supabaseClient.storage
                             .from('syam-tugas-PAW')
                             .getPublicUrl(fileName);
 
@@ -741,8 +740,8 @@
                     const {
                         error: dbError
                     } =
-                        await supabase
-                            .from('tugas')
+                       await supabaseClient
+    .from('tugas')
                             .insert([
 
                                 {
